@@ -16,6 +16,8 @@ use Spryker\Zed\Scheduler\SchedulerConfig;
 
 class PhpScheduleMapper implements PhpScheduleMapperInterface
 {
+    protected const string KEY_CONCURRENT_BUILD = 'concurrentBuild';
+
     /**
      * @var string
      */
@@ -145,6 +147,7 @@ class PhpScheduleMapper implements PhpScheduleMapperInterface
             ->setRepeatPattern($job[static::KEY_SCHEDULE] ?? null)
             ->setStore($storeName)
             ->setDescription($job[static::KEY_DESCRIPTION] ?? null)
+            ->setConcurrentBuild($job[static::KEY_CONCURRENT_BUILD] ?? false)
             ->setPayload($this->mapPayloadFromArray($job));
 
         if ($this->schedulerConfig->isJobRegionRequired()) {

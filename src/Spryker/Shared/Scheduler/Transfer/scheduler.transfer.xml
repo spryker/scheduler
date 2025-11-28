@@ -10,6 +10,7 @@
         <property name="region" type="string"/>
         <property name="description" type="string"/>
         <property name="payload" type="array" singular="payload"/>
+        <property name="concurrentBuild" type="bool"/>
     </transfer>
 
     <transfer name="SchedulerSchedule">
