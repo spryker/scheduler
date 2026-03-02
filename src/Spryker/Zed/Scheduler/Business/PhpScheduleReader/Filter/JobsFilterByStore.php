@@ -18,12 +18,6 @@ class JobsFilterByStore extends AbstractJobsFilter implements ChainableJobsFilte
      */
     protected const KEY_STORES = 'stores';
 
-    /**
-     * @param \Generated\Shared\Transfer\SchedulerFilterTransfer $filterTransfer
-     * @param array $jobs
-     *
-     * @return array
-     */
     public function filterJobs(SchedulerFilterTransfer $filterTransfer, array $jobs): array
     {
         $storeName = $filterTransfer->getStore();
@@ -51,11 +45,6 @@ class JobsFilterByStore extends AbstractJobsFilter implements ChainableJobsFilte
         return $this->next($filterTransfer, $filteredJobs);
     }
 
-    /**
-     * @param array $job
-     *
-     * @return array
-     */
     protected function getStoreNamesFromJob(array $job): array
     {
         return array_key_exists(static::KEY_STORES, $job) ? (array)$job[static::KEY_STORES] : [];

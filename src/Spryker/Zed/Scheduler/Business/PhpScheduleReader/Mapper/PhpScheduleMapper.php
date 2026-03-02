@@ -68,23 +68,12 @@ class PhpScheduleMapper implements PhpScheduleMapperInterface
      */
     protected SchedulerConfig $schedulerConfig;
 
-    /**
-     * @param \Spryker\Zed\Scheduler\Business\PhpScheduleReader\Filter\JobsFilterInterface $jobsFilter
-     * @param \Spryker\Zed\Scheduler\SchedulerConfig $schedulerConfig
-     */
     public function __construct(JobsFilterInterface $jobsFilter, SchedulerConfig $schedulerConfig)
     {
         $this->jobsFilter = $jobsFilter;
         $this->schedulerConfig = $schedulerConfig;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\SchedulerFilterTransfer $filterTransfer
-     * @param \Generated\Shared\Transfer\SchedulerScheduleTransfer $scheduleTransfer
-     * @param array $jobs
-     *
-     * @return \Generated\Shared\Transfer\SchedulerScheduleTransfer
-     */
     public function fromJobsArray(
         SchedulerFilterTransfer $filterTransfer,
         SchedulerScheduleTransfer $scheduleTransfer,
@@ -132,12 +121,6 @@ class PhpScheduleMapper implements PhpScheduleMapperInterface
         return $scheduleTransfer;
     }
 
-    /**
-     * @param array $job
-     * @param string|null $storeName
-     *
-     * @return \Generated\Shared\Transfer\SchedulerJobTransfer
-     */
     protected function mapJobFromArrayBasedOnStore(array $job, ?string $storeName = null): SchedulerJobTransfer
     {
         $schedulerJobTransfer = (new SchedulerJobTransfer())
@@ -157,11 +140,6 @@ class PhpScheduleMapper implements PhpScheduleMapperInterface
         return $schedulerJobTransfer;
     }
 
-    /**
-     * @param array $job
-     *
-     * @return array
-     */
     protected function mapPayloadFromArray(array $job): array
     {
         return array_diff_key($job, [
@@ -175,12 +153,6 @@ class PhpScheduleMapper implements PhpScheduleMapperInterface
         ]);
     }
 
-    /**
-     * @param array $job
-     * @param string|null $currentStoreName
-     *
-     * @return string
-     */
     protected function getJobName(array $job, ?string $currentStoreName): string
     {
         $jobNameParts = [];

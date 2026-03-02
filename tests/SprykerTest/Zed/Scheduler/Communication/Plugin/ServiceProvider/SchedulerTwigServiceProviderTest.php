@@ -30,9 +30,6 @@ use Twig\Loader\FilesystemLoader;
  */
 class SchedulerTwigServiceProviderTest extends Unit
 {
-    /**
-     * @return void
-     */
     public function testRegisterSchedulerGetEnvAddsExtensionToTwig(): void
     {
         $applicationMock = $this->getApplicationMock();
@@ -44,9 +41,6 @@ class SchedulerTwigServiceProviderTest extends Unit
         $this->assertTrue($twig->hasExtension(SchedulerTwigPlugin::class));
     }
 
-    /**
-     * @return \Silex\Application
-     */
     protected function getApplicationMock(): Application
     {
         $application = new Application();

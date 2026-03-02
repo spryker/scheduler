@@ -84,9 +84,6 @@ class SchedulerFacadeTest extends Unit
      */
     protected $tester;
 
-    /**
-     * @return void
-     */
     public function testSchedulerConfigurationReaderWithoutReadersForTheCurrentStore(): void
     {
         //Arrange
@@ -111,9 +108,6 @@ class SchedulerFacadeTest extends Unit
         }
     }
 
-    /**
-     * @return void
-     */
     public function testSchedulerSetup(): void
     {
         //Arrange
@@ -130,9 +124,6 @@ class SchedulerFacadeTest extends Unit
         }
     }
 
-    /**
-     * @return void
-     */
     public function testSchedulerClean(): void
     {
         //Arrange
@@ -149,9 +140,6 @@ class SchedulerFacadeTest extends Unit
         }
     }
 
-    /**
-     * @return void
-     */
     public function testSchedulerResume(): void
     {
         //Arrange
@@ -168,9 +156,6 @@ class SchedulerFacadeTest extends Unit
         }
     }
 
-    /**
-     * @return void
-     */
     public function testSchedulerSuspend(): void
     {
         //Arrange
@@ -187,9 +172,6 @@ class SchedulerFacadeTest extends Unit
         }
     }
 
-    /**
-     * @return void
-     */
     public function testSchedulerSetupReturnsErrorIfSchedulerPluginThrowsException(): void
     {
         // Arrange
@@ -206,9 +188,6 @@ class SchedulerFacadeTest extends Unit
         }
     }
 
-    /**
-     * @return void
-     */
     public function testSchedulerCleanReturnsErrorIfSchedulerPluginThrowsException(): void
     {
         // Arrange
@@ -225,9 +204,6 @@ class SchedulerFacadeTest extends Unit
         }
     }
 
-    /**
-     * @return void
-     */
     public function testSchedulerSuspendReturnsErrorIfSchedulerPluginThrowsException(): void
     {
         // Arrange
@@ -244,9 +220,6 @@ class SchedulerFacadeTest extends Unit
         }
     }
 
-    /**
-     * @return void
-     */
     public function testSchedulerResumeReturnsErrorIfSchedulerPluginThrowsException(): void
     {
         // Arrange
@@ -263,9 +236,6 @@ class SchedulerFacadeTest extends Unit
         }
     }
 
-    /**
-     * @return \Spryker\Zed\Scheduler\Business\SchedulerFacadeInterface
-     */
     protected function getSchedulerFacade(): SchedulerFacadeInterface
     {
         $this->tester->mockFactoryMethod('getSchedulerAdapterPlugins', $this->getSchedulerAdapterPlugins());
@@ -279,9 +249,6 @@ class SchedulerFacadeTest extends Unit
         return $facade;
     }
 
-    /**
-     * @return \Generated\Shared\Transfer\SchedulerFilterTransfer
-     */
     protected function createSchedulerFilterTransfer(): SchedulerFilterTransfer
     {
         return (new SchedulerFilterTransfer())
@@ -290,9 +257,6 @@ class SchedulerFacadeTest extends Unit
                 ->setRoles([static::ROLE_ADMIN]);
     }
 
-    /**
-     * @return \Generated\Shared\Transfer\SchedulerFilterTransfer
-     */
     protected function createFailingSchedulerFilterTransfer(): SchedulerFilterTransfer
     {
         return (new SchedulerFilterTransfer())
@@ -301,9 +265,6 @@ class SchedulerFacadeTest extends Unit
             ->setRoles([static::ROLE_ADMIN]);
     }
 
-    /**
-     * @return \Generated\Shared\Transfer\SchedulerScheduleTransfer
-     */
     protected function createSchedulerSchedulerTransfer(): SchedulerScheduleTransfer
     {
         return (new SchedulerScheduleTransfer())
@@ -359,9 +320,6 @@ class SchedulerFacadeTest extends Unit
         return $phpSchedulerReaderPluginMock;
     }
 
-    /**
-     * @return \Generated\Shared\Transfer\SchedulerScheduleTransfer
-     */
     protected function createSchedulerTransfer(): SchedulerScheduleTransfer
     {
         return (new SchedulerScheduleTransfer())
@@ -370,9 +328,6 @@ class SchedulerFacadeTest extends Unit
             ->addJob((new SchedulerJobTransfer())->setName('DE_test1')->setStore('AT'));
     }
 
-    /**
-     * @return \Spryker\Zed\Scheduler\Business\Command\Filter\SchedulerFilterInterface
-     */
     protected function getSchedulerFilter(): SchedulerFilterInterface
     {
         return new SchedulerFilter(
@@ -381,9 +336,6 @@ class SchedulerFacadeTest extends Unit
         );
     }
 
-    /**
-     * @return array
-     */
     protected function getSchedulerAdapterPlugins(): array
     {
         return [
@@ -459,18 +411,12 @@ class SchedulerFacadeTest extends Unit
         return $schedulerAdapterPluginMock;
     }
 
-    /**
-     * @return \Generated\Shared\Transfer\SchedulerResponseTransfer
-     */
     protected function createSchedulerResponseTransfer(): SchedulerResponseTransfer
     {
         return (new SchedulerResponseTransfer())
             ->setSchedule($this->createSchedulerSchedulerTransfer());
     }
 
-    /**
-     * @return string
-     */
     protected function getPhpSchedulerReaderPath(): string
     {
         return codecept_data_dir() . 'cronjobs' . DIRECTORY_SEPARATOR . static::TEST_SCHEDULER . '.php';

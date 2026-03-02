@@ -12,10 +12,5 @@ use Generated\Shared\Transfer\SchedulerResponseCollectionTransfer;
 
 interface SchedulerCommandInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\SchedulerFilterTransfer $filterTransfer
-     *
-     * @return \Generated\Shared\Transfer\SchedulerResponseCollectionTransfer
-     */
     public function execute(SchedulerFilterTransfer $filterTransfer): SchedulerResponseCollectionTransfer;
 }

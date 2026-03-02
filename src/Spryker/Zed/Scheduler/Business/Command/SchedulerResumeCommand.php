@@ -13,12 +13,6 @@ use Spryker\Zed\SchedulerExtension\Dependency\Plugin\SchedulerAdapterPluginInter
 
 class SchedulerResumeCommand extends AbstractSchedulerCommand
 {
-    /**
-     * @param \Spryker\Zed\SchedulerExtension\Dependency\Plugin\SchedulerAdapterPluginInterface $schedulerAdapterPlugin
-     * @param \Generated\Shared\Transfer\SchedulerScheduleTransfer $scheduleTransfer
-     *
-     * @return \Generated\Shared\Transfer\SchedulerResponseTransfer
-     */
     protected function executeCommand(
         SchedulerAdapterPluginInterface $schedulerAdapterPlugin,
         SchedulerScheduleTransfer $scheduleTransfer

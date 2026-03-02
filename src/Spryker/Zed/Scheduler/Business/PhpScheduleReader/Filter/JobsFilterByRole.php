@@ -30,21 +30,12 @@ class JobsFilterByRole extends AbstractJobsFilter implements ChainableJobsFilter
      */
     protected $defaultRole;
 
-    /**
-     * @param \Spryker\Zed\Scheduler\SchedulerConfig $config
-     */
     public function __construct(SchedulerConfig $config)
     {
         $this->roles = $config->getRoles();
         $this->defaultRole = $config->getDefaultRole();
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\SchedulerFilterTransfer $filterTransfer
-     * @param array $jobs
-     *
-     * @return array
-     */
     public function filterJobs(SchedulerFilterTransfer $filterTransfer, array $jobs): array
     {
         $roles = $filterTransfer->getRoles();

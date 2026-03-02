@@ -20,9 +20,6 @@ class SchedulerTwigPlugin extends AbstractTwigExtensionPlugin
      */
     public const EXTENSION_NAME = 'getenv';
 
-    /**
-     * @return array
-     */
     public function getFunctions(): array
     {
         return [

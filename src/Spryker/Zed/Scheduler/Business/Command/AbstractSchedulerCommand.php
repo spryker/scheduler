@@ -50,11 +50,6 @@ abstract class AbstractSchedulerCommand implements SchedulerCommandInterface
         $this->gracefulFacade = $gracefulFacade;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\SchedulerFilterTransfer $filterTransfer
-     *
-     * @return \Generated\Shared\Transfer\SchedulerResponseCollectionTransfer
-     */
     public function execute(SchedulerFilterTransfer $filterTransfer): SchedulerResponseCollectionTransfer
     {
         $schedulerGenerator = $this->createSchedulerGenerator($filterTransfer);
@@ -95,23 +90,11 @@ abstract class AbstractSchedulerCommand implements SchedulerCommandInterface
         return $responseCollectionTransfer;
     }
 
-    /**
-     * @param \Spryker\Zed\SchedulerExtension\Dependency\Plugin\SchedulerAdapterPluginInterface $schedulerAdapterPlugin
-     * @param \Generated\Shared\Transfer\SchedulerScheduleTransfer $scheduleTransfer
-     *
-     * @return \Generated\Shared\Transfer\SchedulerResponseTransfer
-     */
     abstract protected function executeCommand(
         SchedulerAdapterPluginInterface $schedulerAdapterPlugin,
         SchedulerScheduleTransfer $scheduleTransfer
     ): SchedulerResponseTransfer;
 
-    /**
-     * @param string $idScheduler
-     * @param \Generated\Shared\Transfer\SchedulerFilterTransfer $filterTransfer
-     *
-     * @return \Generated\Shared\Transfer\SchedulerScheduleTransfer
-     */
     protected function executeScheduleReaderPlugins(
         string $idScheduler,
         SchedulerFilterTransfer $filterTransfer
@@ -126,9 +109,6 @@ abstract class AbstractSchedulerCommand implements SchedulerCommandInterface
         return $scheduleTransfer;
     }
 
-    /**
-     * @return \Generated\Shared\Transfer\SchedulerResponseCollectionTransfer
-     */
     protected function createSchedulerResponseCollectionTransfer(): SchedulerResponseCollectionTransfer
     {
         return new SchedulerResponseCollectionTransfer();

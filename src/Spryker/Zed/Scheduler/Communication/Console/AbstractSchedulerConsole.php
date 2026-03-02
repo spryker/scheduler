@@ -39,12 +39,6 @@ class AbstractSchedulerConsole extends StoreAwareConsole
      */
     protected const OUTPUT_ERROR_MESSAGE = 'ERROR';
 
-    /**
-     * @param \Generated\Shared\Transfer\SchedulerResponseCollectionTransfer $responseCollectionTransfer
-     * @param \Symfony\Component\Console\Output\OutputInterface $output
-     *
-     * @return int
-     */
     protected function outputCommandResponseStatus(
         SchedulerResponseCollectionTransfer $responseCollectionTransfer,
         OutputInterface $output
@@ -78,12 +72,6 @@ class AbstractSchedulerConsole extends StoreAwareConsole
         return $isSuccess ? static::CODE_SUCCESS : static::CODE_ERROR;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\SchedulerResponseTransfer $responseTransfer
-     * @param \Symfony\Component\Console\Output\OutputInterface $output
-     *
-     * @return void
-     */
     protected function outputJobResponse(SchedulerResponseTransfer $responseTransfer, OutputInterface $output): void
     {
         if (!$responseTransfer->getSchedule() || count($responseTransfer->getSchedule()->getJobs()) === 0) {

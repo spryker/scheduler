@@ -29,9 +29,6 @@ class SchedulerTwigPluginTest extends Unit
      */
     protected const TEST_ENV_NAME = 'TEST';
 
-    /**
-     * @return void
-     */
     public function testGetEnvironmentVariable(): void
     {
         $schedulerTwigPlugin = new SchedulerTwigPlugin();

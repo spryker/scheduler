@@ -25,10 +25,6 @@ class PhpScheduleReader implements PhpScheduleReaderInterface
      */
     protected $schedulerConfig;
 
-    /**
-     * @param \Spryker\Zed\Scheduler\Business\PhpScheduleReader\Mapper\PhpScheduleMapperInterface $mapper
-     * @param \Spryker\Zed\Scheduler\SchedulerConfig $schedulerConfig
-     */
     public function __construct(
         PhpScheduleMapperInterface $mapper,
         SchedulerConfig $schedulerConfig
@@ -37,12 +33,6 @@ class PhpScheduleReader implements PhpScheduleReaderInterface
         $this->schedulerConfig = $schedulerConfig;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\SchedulerFilterTransfer $filterTransfer
-     * @param \Generated\Shared\Transfer\SchedulerScheduleTransfer $scheduleTransfer
-     *
-     * @return \Generated\Shared\Transfer\SchedulerScheduleTransfer
-     */
     public function readSchedule(
         SchedulerFilterTransfer $filterTransfer,
         SchedulerScheduleTransfer $scheduleTransfer

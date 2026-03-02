@@ -18,12 +18,6 @@ class JobsFilterByName extends AbstractJobsFilter implements ChainableJobsFilter
      */
     protected const KEY_NAME = 'name';
 
-    /**
-     * @param \Generated\Shared\Transfer\SchedulerFilterTransfer $filterTransfer
-     * @param array $jobs
-     *
-     * @return array
-     */
     public function filterJobs(SchedulerFilterTransfer $filterTransfer, array $jobs): array
     {
         $jobsToFilter = $filterTransfer->getJobs();

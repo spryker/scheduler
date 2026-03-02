@@ -12,12 +12,6 @@ use Generated\Shared\Transfer\SchedulerScheduleTransfer;
 
 interface PhpScheduleReaderInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\SchedulerFilterTransfer $filterTransfer
-     * @param \Generated\Shared\Transfer\SchedulerScheduleTransfer $scheduleTransfer
-     *
-     * @return \Generated\Shared\Transfer\SchedulerScheduleTransfer
-     */
     public function readSchedule(
         SchedulerFilterTransfer $filterTransfer,
         SchedulerScheduleTransfer $scheduleTransfer

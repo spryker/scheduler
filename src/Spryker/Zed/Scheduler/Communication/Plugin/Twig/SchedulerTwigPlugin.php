@@ -43,9 +43,6 @@ class SchedulerTwigPlugin extends AbstractPlugin implements TwigPluginInterface
         return $twig;
     }
 
-    /**
-     * @return \Twig\TwigFunction
-     */
     protected function getEnvironmentVariableValueByNameFunction(): TwigFunction
     {
         return new TwigFunction(static::FUNCTION_NAME_GET_ENV, function (string $which) {

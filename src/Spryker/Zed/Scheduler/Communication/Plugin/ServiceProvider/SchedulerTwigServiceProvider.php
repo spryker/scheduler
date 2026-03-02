@@ -22,11 +22,6 @@ use Twig\Environment;
  */
 class SchedulerTwigServiceProvider extends AbstractPlugin implements ServiceProviderInterface
 {
-    /**
-     * @param \Silex\Application $app
-     *
-     * @return void
-     */
     public function register(Application $app): void
     {
         $app['twig'] = $app->share(
@@ -38,11 +33,6 @@ class SchedulerTwigServiceProvider extends AbstractPlugin implements ServiceProv
         );
     }
 
-    /**
-     * @param \Silex\Application $app
-     *
-     * @return void
-     */
     public function boot(Application $app): void
     {
     }

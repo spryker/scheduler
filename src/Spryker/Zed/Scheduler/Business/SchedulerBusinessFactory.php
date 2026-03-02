@@ -32,9 +32,6 @@ use Spryker\Zed\Scheduler\SchedulerDependencyProvider;
  */
 class SchedulerBusinessFactory extends AbstractBusinessFactory
 {
-    /**
-     * @return \Spryker\Zed\Scheduler\Business\Command\SchedulerCommandInterface
-     */
     public function createSchedulerSetup(): SchedulerCommandInterface
     {
         return new SchedulerSetupCommand(
@@ -44,9 +41,6 @@ class SchedulerBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\Scheduler\Business\Command\SchedulerCommandInterface
-     */
     public function createSchedulerClean(): SchedulerCommandInterface
     {
         return new SchedulerCleanCommand(
@@ -56,9 +50,6 @@ class SchedulerBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\Scheduler\Business\Command\SchedulerCommandInterface
-     */
     public function createSchedulerSuspend(): SchedulerCommandInterface
     {
         return new SchedulerSuspendCommand(
@@ -68,9 +59,6 @@ class SchedulerBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\Scheduler\Business\Command\SchedulerCommandInterface
-     */
     public function createSchedulerResume(): SchedulerCommandInterface
     {
         return new SchedulerResumeCommand(
@@ -80,9 +68,6 @@ class SchedulerBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\Scheduler\Business\PhpScheduleReader\PhpScheduleReaderInterface
-     */
     public function createPhpSchedulerReader(): PhpScheduleReaderInterface
     {
         return new PhpScheduleReader(
@@ -91,9 +76,6 @@ class SchedulerBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\Scheduler\Business\PhpScheduleReader\Mapper\PhpScheduleMapperInterface
-     */
     public function createPhpSchedulerMapper(): PhpScheduleMapperInterface
     {
         return new PhpScheduleMapper(
@@ -102,9 +84,6 @@ class SchedulerBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\Scheduler\Business\PhpScheduleReader\Filter\JobsFilterInterface
-     */
     public function createJobsFilter(): JobsFilterInterface
     {
         $jobsFilterByName = $this->createJobsFilterByName();
@@ -118,25 +97,16 @@ class SchedulerBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\Scheduler\Business\PhpScheduleReader\Filter\ChainableJobsFilterInterface
-     */
     public function createJobsFilterByName(): ChainableJobsFilterInterface
     {
         return new JobsFilterByName();
     }
 
-    /**
-     * @return \Spryker\Zed\Scheduler\Business\PhpScheduleReader\Filter\ChainableJobsFilterInterface
-     */
     public function createJobsFilterByStore(): ChainableJobsFilterInterface
     {
         return new JobsFilterByStore();
     }
 
-    /**
-     * @return \Spryker\Zed\Scheduler\Business\PhpScheduleReader\Filter\ChainableJobsFilterInterface
-     */
     public function createJobsFilterByRole(): ChainableJobsFilterInterface
     {
         return new JobsFilterByRole(
@@ -144,9 +114,6 @@ class SchedulerBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\Scheduler\Business\Command\Filter\SchedulerFilterInterface
-     */
     public function createSchedulerFilter(): SchedulerFilterInterface
     {
         return new SchedulerFilter(
@@ -171,9 +138,6 @@ class SchedulerBusinessFactory extends AbstractBusinessFactory
         return $this->getProvidedDependency(SchedulerDependencyProvider::PLUGINS_SCHEDULER_ADAPTER);
     }
 
-    /**
-     * @return \Spryker\Zed\Scheduler\Dependency\Facade\SchedulerToGracefulRunnerFacadeInterface
-     */
     public function getGracefulRunnerFacade(): SchedulerToGracefulRunnerFacadeInterface
     {
         return $this->getProvidedDependency(SchedulerDependencyProvider::FACADE_GRACEFUL_RUNNER);

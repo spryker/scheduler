@@ -12,13 +12,6 @@ use Generated\Shared\Transfer\SchedulerScheduleTransfer;
 
 interface PhpScheduleMapperInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\SchedulerFilterTransfer $filterTransfer
-     * @param \Generated\Shared\Transfer\SchedulerScheduleTransfer $scheduleTransfer
-     * @param array $jobs
-     *
-     * @return \Generated\Shared\Transfer\SchedulerScheduleTransfer
-     */
     public function fromJobsArray(
         SchedulerFilterTransfer $filterTransfer,
         SchedulerScheduleTransfer $scheduleTransfer,
